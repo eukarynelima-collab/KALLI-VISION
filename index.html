@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stories Mobile - Tráfego Pago</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: Helvetica, Arial, sans-serif;
+            height: 100%;
+            width: 100%;
+        }
+
+        .story-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            overflow: hidden;
+        }
+
+        .video-wrapper {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .video-wrapper iframe {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            border: none;
+        }
+
+        #wrapper2a, #wrapper2b {
+            display: none;
+        }
+
+        #cta-button {
+            display: none;
+            position: absolute;
+            bottom: calc(6% - 3px); /* subido 10px em relação à versão anterior */
+            left: 7%;
+            right: 7%;
+            height: 55px;
+            background: transparent;
+            color: white;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: -0.5px;
+            border: none;
+            text-decoration: none;
+            z-index: 10;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        #cta-button:active {
+            opacity: 0.8;
+        }
+
+        #floating-whatsapp {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        #floating-whatsapp img {
+            width: 36px;
+            height: 36px;
+        }
+
+        @media (min-width: 769px) {
+            .story-container {
+                max-width: 420px;
+                margin: 0 auto;
+                height: 80vh;
+                border-radius: 20px;
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="story-container">
+        <!-- Vídeo 1 -->
+        <div class="video-wrapper" id="wrapper1">
+            <div style="position: relative; padding-top: 177.78%; overflow: hidden;">
+                <iframe id="video1" src="https://seamless-vid-loop.lovable.app/v/ce0771c3-1452-4c48-934f-822eadc50714?autoplay=1&muted=1"
+                        allow="autoplay; fullscreen"
+                        allowfullscreen
+                        loading="eager"
+                        preload="auto"></iframe>
+            </div>
+        </div>
+
+        <!-- Vídeo 2 - instância A -->
+        <div class="video-wrapper" id="wrapper2a">
+            <div style="position: relative; padding-top: 177.78%; overflow: hidden;">
+                <iframe id="v2a" src="https://seamless-vid-loop.lovable.app/v/1ec9785c-d7fa-44c1-a3f0-9c9cea1cd78b?autoplay=1&muted=1"
+                        allow="autoplay; fullscreen"
+                        allowfullscreen
+                        loading="eager"
+                        preload="auto"></iframe>
+            </div>
+        </div>
+
+        <!-- Vídeo 2 - instância B -->
+        <div class="video-wrapper" id="wrapper2b">
+            <div style="position: relative; padding-top: 177.78%; overflow: hidden;">
+                <iframe id="v2b" src="https://seamless-vid-loop.lovable.app/v/1ec9785c-d7fa-44c1-a3f0-9c9cea1cd78b?autoplay=1&muted=1"
+                        allow="autoplay; fullscreen"
+                        allowfullscreen
+                        loading="eager"
+                        preload="auto"></iframe>
+            </div>
+        </div>
+
+        <a id="cta-button" href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Vi%20seu%20story%20sobre%20tr%C3%A1fego%20pago%20e%20quero%20saber%20mais">
+            Falar no WhatsApp
+        </a>
+    </div>
+
+    <div id="floating-whatsapp">
+        <a href="https://wa.me/SEUNUMERO?text=Ol%C3%A1!%20Cheguei%20pelo%20site" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        </a>
+    </div>
+
+    <script>
+        const wrapper1 = document.getElementById('wrapper1');
+        const wrapper2a = document.getElementById('wrapper2a');
+        const wrapper2b = document.getElementById('wrapper2b');
+        const ctaButton = document.getElementById('cta-button');
+
+        // Vídeo 1 visível imediatamente
+        wrapper1.style.display = 'block';
+
+        // Botão só depois de exatamente 10 segundos
+        setTimeout(() => {
+            ctaButton.style.display = 'flex';
+        }, 11000);
+
+        // Transição só depois do vídeo 1 terminar de verdade
+        const video1DurationMs = 15000; // MUDE AQUI PARA A DURAÇÃO REAL DO VÍDEO 1 EM MILISSEGUNDOS
+                                        // Exemplo: 8000 = 8 segundos, 12000 = 12 segundos, 18000 = 18 segundos
+        setTimeout(() => {
+            wrapper1.style.display = 'none';
+            wrapper2a.style.display = 'block';
+            startSmoothLoop();
+        }, video1DurationMs);
+
+        // Loop suave do vídeo 2 (sem tela preta perceptível)
+        function startSmoothLoop() {
+            const video2DurationMs = 10000; // MUDE AQUI PARA A DURAÇÃO REAL DO VÍDEO 2 EM MILISSEGUNDOS
+            let current = 'a';
+
+            setInterval(() => {
+                if (current === 'a') {
+                    wrapper2b.style.display = 'block';
+                    const v2a = document.getElementById('v2a');
+                    const srcA = v2a.src.split('#')[0];
+                    v2a.src = srcA + '#t=0';
+                    setTimeout(() => { wrapper2a.style.display = 'none'; }, 200);
+                    current = 'b';
+                } else {
+                    wrapper2a.style.display = 'block';
+                    const v2b = document.getElementById('v2b');
+                    const srcB = v2b.src.split('#')[0];
+                    v2b.src = srcB + '#t=0';
+                    setTimeout(() => { wrapper2b.style.display = 'none'; }, 200);
+                    current = 'a';
+                }
+            }, video2DurationMs);
+        }
+    </script>
+
+</body>
+</html>
